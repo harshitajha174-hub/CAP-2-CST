@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Grading System</title>
+</head>
+<body>
+  <h1>Student Grading System</h1>
+
+  <label for="studentName">Student Name:</label>
+  <input type="text" id="studentName" placeholder="Enter name"><br><br>
+
+  <label for="studentMarks">Marks (out of 100):</label>
+  <input type="number" id="studentMarks" placeholder="Enter marks"><br><br>
+
+  <button onclick="calculateGrade()">Calculate Grade</button>
+
+  <p id="result"></p>
+
+  <script>
+    function calculateGrade() {
+      let name = document.getElementById("studentName").value.trim();
+      let marksInput = document.getElementById("studentMarks").value;
+      let marks = Number(marksInput);
+      let resultElement = document.getElementById("result");
+
+      if (name === "") {
+        resultElement.style.color = "red";
+        resultElement.innerHTML = "Error: Please enter the student's name.";
+        return;
+      }
+
+      if (marksInput === "" || isNaN(marks) || marks < 0 || marks > 100) {
+        resultElement.style.color = "red";
+        resultElement.innerHTML = "Error: Please enter valid marks between 0 and 100.";
+        return;
+      }
+
+      let grade;
+      if (marks >= 90 && marks <= 100) {
+        grade = "A+";
+      } else if (marks >= 80 && marks <= 89) {
+        grade = "A";
+      } else if (marks >= 70 && marks <= 79) {
+        grade = "B";
+      } else if (marks >= 60 && marks <= 69) {
+        grade = "C";
+      } else if (marks >= 40 && marks <= 59) {
+        grade = "D";
+      } else {
+        grade = "Fail";
+      }
+
+      resultElement.style.color = "black";
+      resultElement.innerHTML =
+        `<strong>Student Name:</strong> ${name}<br>` +
+        `<strong>Entered Marks:</strong> ${marks}<br>` +
+        `<strong>Calculated Grade:</strong> ${grade}`;
+    }
+  </script>
+</body>
+</html>

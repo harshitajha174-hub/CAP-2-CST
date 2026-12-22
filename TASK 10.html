@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Academic Performance Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f4f8;
+      color: #333333;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #1e3a8a;
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    #dashboardContainer {
+      max-width: 850px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      padding: 25px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+    }
+
+    .flex-sections {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .form-box {
+      flex: 1;
+      min-width: 300px;
+      background-color: #f8fafc;
+      padding: 20px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+
+    .form-box h2 {
+      font-size: 20px;
+      color: #0f172a;
+      margin-top: 0;
+      border-bottom: 2px solid #3b82f6;
+      padding-bottom: 8px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-top: 12px;
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      height: 36px;
+      padding: 6px 10px;
+      border: 1px solid #94a3b8;
+      border-radius: 5px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+
+    input[type="text"]:hover,
+    input[type="number"]:hover,
+    select:hover {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+    }
+
+    .inline-group {
+      display: flex;
+      gap: 15px;
+      margin-top: 5px;
+    }
+
+    .inline-group label {
+      font-weight: normal;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin: 0;
+    }
+
+    ul.subject-list {
+      list-style-type: none;
+      padding: 0;
+      margin: 5px 0 0 0;
+    }
+
+    ul.subject-list li {
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .btn-group {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    button {
+      background-color: #2563eb;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: bold;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #1d4ed8;
+    }
+
+    #outputSection {
+      margin-top: 25px;
+      padding: 15px;
+      border-radius: 8px;
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      display: none;
+    }
+
+    .error-msg {
+      color: #dc2626;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body onload="initializeDashboard()">
+
+  <h1>Student Academic Performance Dashboard</h1>
+
+  <div id="dashboardContainer">
+    <form id="performanceForm" onsubmit="event.preventDefault(); calculatePerformance();">
+      <div class="flex-sections">
+        <div class="form-box">
+          <h2>Personal & Course Details</h2>
+
+          <label for="studentName">Student Name:</label>
+          <input type="text" id="studentName" placeholder="Enter student name" required>
+
+          <label for="studentId">Student ID:</label>
+          <input type="number" id="studentId" placeholder="Enter student ID" min="1" required>
+
+          <label for="course">Course:</label>
+          <select id="course" required>
+            <option value="B.Tech CSE">B.Tech Computer Science</option>
+            <option value="BCA">BCA</option>
+            <option value="B.Sc IT">B.Sc Information Technology</option>
+          </select>
+
+          <label>Gender:</label>
+          <div class="inline-group">
+            <label><input type="radio" name="gender" value="Male" checked> Male</label>
+            <label><input type="radio" name="gender" value="Female"> Female</label>
+            <label><input type="radio" name="gender" value="Other"> Other</label>
+          </div>
+
+          <label>Enrolled Subjects:</label>
+          <ul class="subject-list">
+            <li><input type="checkbox" name="subjects" value="Web Technologies" checked> Web Technologies</li>
+            <li><input type="checkbox" name="subjects" value="Data Structures" checked> Data Structures</li>
+            <li><input type="checkbox" name="subjects" value="Database Systems" checked> Database Systems</li>
+          </ul>
+        </div>
+
+        <div class="form-box">
+          <h2>Subject Marks (0 - 100)</h2>
+
+          <label for="marks1">Subject 1 Marks (Web Technologies):</label>
+          <input type="number" id="marks1" placeholder="Enter marks (0-100)" required>
+
+          <label for="marks2">Subject 2 Marks (Data Structures):</label>
+          <input type="number" id="marks2" placeholder="Enter marks (0-100)" required>
+
+          <label for="marks3">Subject 3 Marks (Database Systems):</label>
+          <input type="number" id="marks3" placeholder="Enter marks (0-100)" required>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button type="submit">Calculate Performance</button>
+      </div>
+    </form>
+
+    <div id="outputSection"></div>
+  </div>
+
+  <script>
+    function initializeDashboard() {
+      alert("Welcome to the Student Academic Performance Dashboard!");
+      let wantsToCalculate = confirm("Do you want to calculate your academic performance?");
+      if (wantsToCalculate) {
+        let promptedName = prompt("Please enter the student's name:");
+        if (promptedName !== null && promptedName.trim() !== "") {
+          document.getElementById("studentName").value = promptedName.trim();
+        }
+      }
+    }
+
+    function calculatePerformance() {
+      let name = document.getElementById("studentName").value.trim();
+      let id = document.getElementById("studentId").value;
+      let course = document.getElementById("course").value;
+      let gender = document.querySelector('input[name="gender"]:checked').value;
+
+      let selectedSubjects = [];
+      let checkboxes = document.querySelectorAll('input[name="subjects"]:checked');
+      checkboxes.forEach(box => selectedSubjects.push(box.value));
+
+      let m1 = Number(document.getElementById("marks1").value);
+      let m2 = Number(document.getElementById("marks2").value);
+      let m3 = Number(document.getElementById("marks3").value);
+
+      let outputDiv = document.getElementById("outputSection");
+      outputDiv.style.display = "block";
+
+      if (m1 < 0 || m1 > 100 || m2 < 0 || m2 > 100 || m3 < 0 || m3 > 100) {
+        outputDiv.innerHTML = `<p class="error-msg">Error: All entered marks must be within the valid range of 0 to 100.</p>`;
+        return;
+      }
+
+      let totalMarks = m1 + m2 + m3;
+      let averageMarks = Number((totalMarks / 3).toFixed(2));
+      let passedAllSubjects = m1 >= 40 && m2 >= 40 && m3 >= 40;
+
+      let grade;
+      if (averageMarks >= 90 && averageMarks <= 100) {
+        grade = "A+";
+      } else if (averageMarks >= 80 && averageMarks < 90) {
+        grade = "A";
+      } else if (averageMarks >= 70 && averageMarks < 80) {
+        grade = "B";
+      } else if (averageMarks >= 60 && averageMarks < 70) {
+        grade = "C";
+      } else if (averageMarks >= 40 && averageMarks < 60) {
+        grade = "D";
+      } else {
+        grade = "Fail";
+      }
+
+      let isPassed = passedAllSubjects && averageMarks >= 40;
+      let resultStatus = isPassed ? "Pass" : "Fail";
+      let eligibility = isPassed ? "Eligible for Next Semester" : "Not Eligible for Next Semester";
+
+      outputDiv.innerHTML = `
+        <h3>Academic Performance Report</h3>
+        <p><strong>Student Name:</strong> ${name} (ID: ${id})</p>
+        <p><strong>Course & Gender:</strong> ${course} | ${gender}</p>
+        <p><strong>Selected Subjects:</strong> ${selectedSubjects.length > 0 ? selectedSubjects.join(", ") : "None"}</p>
+        <p><strong>Total Marks:</strong> ${totalMarks} / 300</p>
+        <p><strong>Average Marks:</strong> ${averageMarks}%</p>
+        <p><strong>Grade:</strong> ${grade}</p>
+        <p><strong>Result:</strong> ${resultStatus} (${eligibility})</p>
+      `;
+    }
+  </script>
+</body>
+</html>
